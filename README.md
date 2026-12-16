@@ -189,7 +189,39 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10: 
   Stop
 # Program:
+```
+
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char str[100];
+    int i, length;
+
+    fgets(str, sizeof(str), stdin);
+
+    length = strlen(str);
+
+    if (str[length - 1] == '\n')
+        str[length - 1] = '\0';
+
+    length = strlen(str);
+
+    printf("Reversed string: ");
+
+    for (i = length - 1; i >= 0; i--) {
+        printf("%c", str[i]);
+    }
+
+    printf("\n");
+
+    return 0;
+}
+```
 # Output:
+<img width="260" height="55" alt="image" src="https://github.com/user-attachments/assets/596fe4e3-9118-4bd1-9152-d83b72a85370" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -224,37 +256,33 @@ Thus, the program was implemented and executed successfully, and the required ou
   Stop
 # Program:
 ```
-
 #include <stdio.h>
-#include <string.h>
 
 int main()
 {
-    char str[100];
-    int i, length;
+    char str[200];
+    int freq[256] = {0};
+    int i;
 
     fgets(str, sizeof(str), stdin);
 
-    length = strlen(str);
-
-    if (str[length - 1] == '\n')
-        str[length - 1] = '\0';
-
-    length = strlen(str);
-
-    printf("Reversed string: ");
-
-    for (i = length - 1; i >= 0; i--) {
-        printf("%c", str[i]);
+    for (i = 0; str[i] != '\0'; i++) {
+        freq[(unsigned char)str[i]]++;
     }
 
-    printf("\n");
+    printf("\nCharacter Frequency:\n");
+
+    for (i = 0; i < 256; i++) {
+        if (freq[i] > 0 && i != '\n') {
+            printf("'%c' : %d\n", i, freq[i]);
+        }
+    }
 
     return 0;
 }
 ```
 # Output:
-<img width="260" height="55" alt="image" src="https://github.com/user-attachments/assets/596fe4e3-9118-4bd1-9152-d83b72a85370" />
+<img width="182" height="296" alt="image" src="https://github.com/user-attachments/assets/69383ca7-5838-4cf0-a434-4062da197c7c" />
 
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
@@ -292,32 +320,54 @@ Thus, the program was implemented and executed successfully, and the required ou
 ```
 
 #include <stdio.h>
+#include <string.h>
+int main() {
+char str[200];
 
-int main()
+char words[50][50];
+
+int i, j, k = 0, w = 0;
+
+scanf("%[^\n]s", str);
+
+for (i = 0; str[i] != '\0'; i++)
 {
-    char str[200];
-    int freq[256] = {0};
-    int i;
+if (str[i] == ' ')
+{
+    words[w][k] = '\0';
+    w++;
+    k = 0;
+}
 
-    fgets(str, sizeof(str), stdin);
+else
+words[w][k++] = str[i];
+}
 
-    for (i = 0; str[i] != '\0'; i++) {
-        freq[(unsigned char)str[i]]++;
-    }
+words[w][k] = '\0';
+w++;
+for (i = 0; i < w; i++)
+{
+if (words[i][0] == '\0')
+    continue;
 
-    printf("\nCharacter Frequency:\n");
+for (j = i + 1; j < w; j++)
+{
+    if (strcmp(words[i], words[j]) == 0)
+    words[j][0] = '\0';
+}
+}
 
-    for (i = 0; i < 256; i++) {
-        if (freq[i] > 0 && i != '\n') {
-            printf("'%c' : %d\n", i, freq[i]);
-        }
-    }
+for (i = 0; i < w; i++)
+{
+if (words[i][0] != '\0')
+printf("%s ", words[i]);
+}
 
-    return 0;
+return 0;
 }
 ```
 # Output:
-<img width="182" height="296" alt="image" src="https://github.com/user-attachments/assets/69383ca7-5838-4cf0-a434-4062da197c7c" />
+<img width="332" height="63" alt="image" src="https://github.com/user-attachments/assets/58944047-2e37-48a4-abee-d78f90e29c68" />
 
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
